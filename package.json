@@ -18,6 +18,7 @@
     "@mapbox/rehype-prism": "^0.9.0",
     "@mdx-js/loader": "^3.0.0",
     "@mdx-js/react": "^3.0.0",
+    "@mediapipe/tasks-vision": "^1.5.0",
     "@next/mdx": "^14.0.4",
     "@tailwindcss/postcss": "^4.1.7",
     "@tailwindcss/typography": "^0.5.4",
@@ -25,10 +26,11 @@
     "@types/react": "^18.2.47",
     "@types/react-dom": "^18.2.18",
     "@types/webpack-env": "^1.18.1",
-    "cheerio": "^1.0.0-rc.12",
+    "cheerio": "^0.22.0",
     "clsx": "^2.1.0",
     "fast-glob": "^3.2.11",
     "feed": "^4.2.2",
+    "framer-motion": "^15.0.3",
     "lucide-react": "^0.540.0",
     "motion": "^12.23.3",
     "next": "^14.0.4",
@@ -45,6 +47,6 @@
     "eslint-config-next": "^14.0.4",
     "prettier": "^3.3.2",
     "prettier-plugin-tailwindcss": "^0.6.11",
-    "sharp": "0.33.1"
+    "sharp": "^0.35.6"
   }
 }

@@ -7,6 +7,39 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  /* Portfolio-wide Christmas palette: warm candlelight in light mode and
+     evergreen in dark mode. Existing zinc/gray utilities inherit these hues. */
+  --color-white: #fffaf0;
+  --color-black: #071c16;
+
+  --color-zinc-50: #f8f3e7;
+  --color-zinc-100: #eee5d3;
+  --color-zinc-200: #d9cba9;
+  --color-zinc-300: #bfaf89;
+  --color-zinc-400: #9c9b78;
+  --color-zinc-500: #758b6b;
+  --color-zinc-600: #557455;
+  --color-zinc-700: #3a5e46;
+  --color-zinc-800: #214533;
+  --color-zinc-900: #123324;
+  --color-zinc-950: #081f18;
+
+  --color-gray-50: #f8f3e7;
+  --color-gray-100: #eee5d3;
+  --color-gray-200: #d9cba9;
+  --color-gray-300: #bfaf89;
+  --color-gray-400: #9c9b78;
+  --color-gray-500: #758b6b;
+  --color-gray-600: #557455;
+  --color-gray-700: #3a5e46;
+  --color-gray-800: #214533;
+  --color-gray-900: #123324;
+  --color-gray-950: #081f18;
+
+  --color-teal-400: #df9c55;
+  --color-teal-500: #bb493e;
+  --color-teal-600: #98372f;
+
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.5rem;
   --text-sm: 0.875rem;

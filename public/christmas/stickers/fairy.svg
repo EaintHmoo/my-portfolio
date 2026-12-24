@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <radialGradient id="wing" cx="0" cy="0" r="1" gradientTransform="matrix(42 28 -34 51 58 65)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff8df" stop-opacity=".95" />
+      <stop offset="1" stop-color="#8ce5d0" stop-opacity=".62" />
+    </radialGradient>
+    <linearGradient id="dress" x1="80" x2="80" y1="73" y2="126" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff2b8" />
+      <stop offset="1" stop-color="#edb95c" />
+    </linearGradient>
+  </defs>
+  <path d="M72 82C42 40 18 61 35 88c9 15 24 17 39 9M88 82c30-42 54-21 37 6-9 15-24 17-39 9" fill="url(#wing)" stroke="#fff9df" stroke-width="4" />
+  <path d="M80 65c-13 0-23 11-23 24 0 7 3 13 8 17l-10 26 25-9 25 9-10-26c5-4 8-10 8-17 0-13-10-24-23-24Z" fill="url(#dress)" stroke="#fff9df" stroke-width="4" stroke-linejoin="round" />
+  <circle cx="80" cy="53" r="20" fill="#f4c7a7" stroke="#fff9df" stroke-width="4" />
+  <path d="m61 45 7-17 12 13 13-14 7 19c-12-6-26-6-39-1Z" fill="#bb493e" stroke="#fff9df" stroke-width="4" stroke-linejoin="round" />
+  <path d="M73 55h1m12 0h1" stroke="#3b5139" stroke-width="4" stroke-linecap="round" />
+  <path d="M75 64c3 3 7 3 10 0" stroke="#b76856" stroke-width="3" stroke-linecap="round" />
+  <path d="m27 42 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Zm105 55 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Zm-24-78 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="#ffe37b" stroke="#fff9df" stroke-width="2" stroke-linejoin="round" />
+</svg>
