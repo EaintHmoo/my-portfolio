@@ -30,7 +30,6 @@
     "clsx": "^2.1.0",
     "fast-glob": "^3.2.11",
     "feed": "^4.2.2",
-    "framer-motion": "^15.0.3",
     "lucide-react": "^0.540.0",
     "motion": "^12.23.3",
     "next": "^14.0.4",

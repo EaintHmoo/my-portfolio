@@ -1,12 +1,15 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
-import Image from 'next/image'
 import { Camera, CameraOff, Download, Gift, RotateCcw, Sparkles } from 'lucide-react'
 import type { FaceLandmarker } from '@mediapipe/tasks-vision'
 import { Container } from '@/components/Container'
-import SurpriseDialog from '@/components/christmas/SurpriseDialog'
+
+const SurpriseDialog = dynamic(() => import('@/components/christmas/SurpriseDialog'), {
+  ssr: false,
+})
 
 
 const characters: Array<{ id: string; name: string; emoji: string; description: string; overlay: string; placement: 'random' | 'orbit'; asset?: string }> = [
