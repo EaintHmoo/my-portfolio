@@ -11,6 +11,7 @@ import {
   PopoverBackdrop,
   PopoverPanel,
 } from '@headlessui/react'
+import { Camera, Gift, MoonStar, Timer } from 'lucide-react'
 import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
@@ -96,6 +97,13 @@ function MobileNavItem({
 function MobileNavigation(
   props: React.ComponentPropsWithoutRef<typeof Popover>,
 ) {
+  const [funZoneOpen, setFunZoneOpen] = useState(false)
+  const funZoneItems = [
+    { href: '/christmas#camera', title: 'Magic Camera', description: 'Seasonal filters and stickers', icon: Camera },
+    { href: '/new-year-2027#surprise', title: 'Surprise Box', description: 'A wish picked just for you', icon: Gift },
+    { href: '/new-year-2027#lantern', title: 'Wish Lantern', description: 'Release a wish for the year', icon: MoonStar },
+    { href: '/new-year-2027#countdown', title: 'Countdown', description: 'See the New Year countdown', icon: Timer },
+  ]
   return (
     <Popover {...props}>
       <PopoverButton className="group flex items-center rounded-full bg-white/90 px-4 py-2 text-sm font-medium text-zinc-800 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10 dark:hover:ring-white/20">
@@ -126,7 +134,26 @@ function MobileNavigation(
             <MobileNavItem href="/projects">Projects</MobileNavItem>
             <MobileNavItem href="/services">Service</MobileNavItem>
             <MobileNavItem href="/contact">Contact</MobileNavItem>
-            <MobileNavItem href="/christmas">Christmas</MobileNavItem>
+            <li className="py-2">
+              <button
+                type="button"
+                aria-expanded={funZoneOpen}
+                aria-controls="mobile-fun-zone-menu"
+                onClick={() => setFunZoneOpen((open) => !open)}
+                className="flex w-full items-center justify-between text-left"
+              >
+                Fun Zone
+                <ChevronDownIcon className={clsx('h-2 w-2 stroke-current transition-transform', funZoneOpen && 'rotate-180')} />
+              </button>
+              {funZoneOpen && <ul id="mobile-fun-zone-menu" className="mt-2 space-y-1 border-l border-zinc-200 pl-3 dark:border-zinc-700">
+                {funZoneItems.map(({ href, title, description, icon: Icon }) => <li key={title}>
+                  <PopoverButton as={Link} href={href} className="flex items-start gap-3 rounded-xl px-3 py-2.5 transition hover:bg-zinc-100 dark:hover:bg-zinc-800" onClick={() => setFunZoneOpen(false)}>
+                    <Icon size={18} className="mt-0.5 shrink-0 text-teal-600 dark:text-teal-400" aria-hidden="true" />
+                    <span><span className="block text-sm font-medium">{title}</span><span className="mt-0.5 block text-xs text-zinc-500 dark:text-zinc-400">{description}</span></span>
+                  </PopoverButton>
+                </li>)}
+              </ul>}
+            </li>
           </ul>
         </nav>
       </PopoverPanel>
@@ -164,6 +191,43 @@ function NavItem({
 }
 
 function DesktopNavigation(props: React.ComponentPropsWithoutRef<'nav'>) {
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+  const [currentHash, setCurrentHash] = useState('')
+  const menuRef = useRef<HTMLLIElement>(null)
+  const funZoneItems = [
+    { href: '/christmas#camera', title: 'Magic Camera', description: 'Seasonal filters and stickers', icon: Camera },
+    { href: '/new-year-2027#surprise', title: 'Surprise Box', description: 'A wish picked just for you', icon: Gift },
+    { href: '/new-year-2027#lantern', title: 'Wish Lantern', description: 'Release a wish for the year', icon: MoonStar },
+    { href: '/new-year-2027#countdown', title: 'Countdown', description: 'See the New Year countdown', icon: Timer },
+  ]
+
+  useEffect(() => {
+    const updateHash = () => setCurrentHash(window.location.hash)
+    updateHash()
+    window.addEventListener('hashchange', updateHash)
+    return () => window.removeEventListener('hashchange', updateHash)
+  }, [pathname])
+
+  useEffect(() => {
+    if (!open) return
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !menuRef.current?.contains(event.target)) setOpen(false)
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        menuRef.current?.querySelector('button')?.focus()
+      }
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [open])
+
   return (
     <nav {...props}>
       <ul className="flex rounded-full bg-white/90 px-3 text-sm font-medium text-zinc-800 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10">
@@ -172,7 +236,48 @@ function DesktopNavigation(props: React.ComponentPropsWithoutRef<'nav'>) {
         <NavItem href="/projects">Projects</NavItem>
         <NavItem href="/services">Services</NavItem>
         <NavItem href="/contact">Contact</NavItem>
-        <NavItem href="/christmas">Christmas</NavItem>
+        <li ref={menuRef} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+          <button
+            type="button"
+            aria-haspopup="true"
+            aria-expanded={open}
+            aria-controls="desktop-fun-zone-menu"
+            onClick={() => setOpen((value) => !value)}
+            onKeyDown={(event) => {
+              if (event.key === 'ArrowDown') {
+                event.preventDefault()
+                setOpen(true)
+                requestAnimationFrame(() => menuRef.current?.querySelector<HTMLAnchorElement>('[role="menuitem"]')?.focus())
+              }
+            }}
+            className={clsx('relative flex items-center gap-1 px-3 py-2 transition hover:text-teal-500 dark:hover:text-teal-400', pathname === '/christmas' || pathname === '/new-year-2027' ? 'text-teal-500 dark:text-teal-400' : '')}
+          >
+            Fun Zone
+            <ChevronDownIcon className={clsx('h-2 w-2 stroke-current transition-transform', open && 'rotate-180')} />
+            {(pathname === '/christmas' || pathname === '/new-year-2027') && <span className="absolute inset-x-1 -bottom-px h-px bg-linear-to-r from-teal-500/0 via-teal-500/40 to-teal-500/0" />}
+          </button>
+          <div id="desktop-fun-zone-menu" role="menu" aria-label="Fun Zone" aria-hidden={!open} className={clsx('absolute right-0 top-full z-[60] w-72 overflow-hidden rounded-2xl bg-white p-2 text-zinc-800 shadow-xl ring-1 ring-zinc-900/10 transition duration-150 dark:bg-zinc-900 dark:text-zinc-100 dark:ring-white/10', open ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible pointer-events-none translate-y-1 scale-[.98] opacity-0')}>
+            {funZoneItems.map(({ href, title, description, icon: Icon }) => <Link
+              key={title}
+              href={href}
+              role="menuitem"
+              aria-current={pathname + currentHash === href ? 'page' : undefined}
+              onClick={() => setOpen(false)}
+              onKeyDown={(event) => {
+                if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                  event.preventDefault()
+                  const items = Array.from(menuRef.current?.querySelectorAll<HTMLAnchorElement>('[role="menuitem"]') ?? [])
+                  const index = items.indexOf(event.currentTarget)
+                  items[(index + (event.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length]?.focus()
+                }
+              }}
+              className={clsx('flex items-start gap-3 rounded-xl px-3 py-3 transition hover:bg-zinc-100 focus-visible:bg-zinc-100 focus-visible:outline-none dark:hover:bg-zinc-800 dark:focus-visible:bg-zinc-800', pathname + currentHash === href && 'bg-zinc-100 dark:bg-zinc-800')}
+            >
+              <Icon size={18} className="mt-0.5 shrink-0 text-teal-600 dark:text-teal-400" aria-hidden="true" />
+              <span><span className="block text-sm font-semibold">{title}</span><span className="mt-0.5 block text-xs font-normal text-zinc-500 dark:text-zinc-400">{description}</span></span>
+            </Link>)}
+          </div>
+        </li>
       </ul>
     </nav>
   )
